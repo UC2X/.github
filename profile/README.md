@@ -20,13 +20,48 @@ MDUCS is one station for all of them. Each vehicle protocol plugs in through an 
 ## How it works
 
 ```mermaid
-flowchart LR
-    clients["Operator clients"] <--> core["Core"]
-    core <--> adapters["Adapters<br>one per vehicle protocol"]
-    adapters <--> air["Aerial vehicles"]
-    adapters <--> ground["Ground vehicles"]
-    adapters <--> surface["Surface vehicles"]
-    adapters <--> underwater["Underwater vehicles"]
+flowchart TB
+    subgraph operators["<b>Where operators work</b>"]
+        direction LR
+        monitor("<b>Monitor</b><br>Position, power<br>and health")
+        command("<b>Command</b><br>Actions and<br>missions")
+        manual("<b>Take control</b><br>Manual control<br>by one operator")
+        monitor ~~~ command ~~~ manual
+    end
+
+    subgraph core["<b>MDUCS Core</b>"]
+        direction LR
+        registry("<b>Registry</b><br>Every vehicle<br>and its actions")
+        liveness("<b>Liveness</b><br>Which vehicles<br>are online")
+        telemetry("<b>Telemetry</b><br>One format for<br>every vehicle")
+        commands("<b>Commands</b><br>Checked, sent<br>and tracked")
+        registry ~~~ liveness ~~~ telemetry ~~~ commands
+    end
+
+    subgraph adapters["<b>Adapters</b>"]
+        direction LR
+        adapter("<b>Per protocol</b><br>Maps it to<br>the contract")
+    end
+
+    subgraph vehicles["<b>What it controls</b>"]
+        direction LR
+        air("<b>Aerial</b><br>Multirotors and<br>fixed wing")
+        ground("<b>Ground</b><br>Rovers and<br>tracked robots")
+        surface("<b>Surface</b><br>Boats and<br>surface drones")
+        underwater("<b>Underwater</b><br>Remote and<br>autonomous")
+        air ~~~ ground ~~~ surface ~~~ underwater
+    end
+
+    operators <-->|NATS, Protocol Buffers| core
+    core <-->|NATS, the same messages| adapters
+    adapters <-->|Radio links, serial ports, the network| vehicles
+
+    classDef card fill:transparent,stroke:#8c959f,stroke-width:1px
+    class monitor,command,manual,registry,liveness,telemetry,commands,adapter,air,ground,surface,underwater card
+    style operators fill:transparent,stroke:#8c959f,stroke-width:1px,rx:14,ry:14
+    style core fill:transparent,stroke:#64748b,stroke-width:3px,rx:14,ry:14
+    style adapters fill:#64748b26,stroke:#64748b26,rx:14,ry:14
+    style vehicles fill:transparent,stroke:#8c959f,stroke-width:1px,rx:14,ry:14
 ```
 
 - The **core** knows which vehicles exist and carries every message between operators and vehicles.
