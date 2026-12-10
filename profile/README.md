@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo/lockup-dark.svg">
-  <img src="assets/logo/lockup-light.svg" alt="MDUCS, Multi-Domain Unified Control System" height="128">
+  <img src="assets/logo/lockup-light.svg" alt="UC2X, Unified Command &amp; Control of Heterogeneous Unmanned Vehicles" height="128">
 </picture>
 
-*Multi-Domain Unified Control System: one control station for unmanned vehicles in the air, on land, at sea and under water.*
+*Unified Command & Control of Heterogeneous Unmanned Vehicles: one control station for vehicles in the air, on land, at sea and under water.*
 
 ![Status: research prototype](https://img.shields.io/static/v1?label=status&message=research%20prototype&style=for-the-badge) ![Go 1.27](https://img.shields.io/static/v1?label=Go&message=1.27&color=00ADD8&style=for-the-badge) ![NATS](https://img.shields.io/static/v1?label=transport&message=NATS&color=27AAE1&style=for-the-badge) ![Protocol Buffers](https://img.shields.io/static/v1?label=messages&message=Protocol%20Buffers&style=for-the-badge)
 
@@ -15,7 +15,7 @@
 
 Unmanned vehicles of different kinds usually come with their own control station and their own protocol. A team that operates more than one kind works with several tools at once.
 
-MDUCS is one station for all of them. Each vehicle protocol plugs in through an adapter, and the operator sees and commands every vehicle in the same way, whatever its domain or manufacturer.
+UC2X is one station for all of them. Each vehicle protocol plugs in through an adapter, and the operator sees and commands every vehicle in the same way, whatever its domain or manufacturer.
 
 ## How it works
 
@@ -29,7 +29,7 @@ flowchart TB
         monitor ~~~ command ~~~ manual
     end
 
-    subgraph core["<b>MDUCS Core</b>"]
+    subgraph core["<b>UC2X Core</b>"]
         direction LR
         registry("<b>Registry</b><br>Every vehicle<br>and its actions")
         liveness("<b>Liveness</b><br>Which vehicles<br>are online")
@@ -79,4 +79,4 @@ flowchart TB
 
 ## Status
 
-MDUCS is a research prototype in early development. Its repositories are private for now.
+UC2X is a research prototype in early development. Its repositories are private for now.
