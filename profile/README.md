@@ -5,7 +5,7 @@
   <img src="assets/logo/lockup-light.svg" alt="UC2X, Unified Command &amp; Control of Heterogeneous Unmanned Vehicles" height="128">
 </picture>
 
-*Unified Command & Control of Heterogeneous Unmanned Vehicles: one control station for vehicles in the air, on land, at sea and under water.*
+*One control station for vehicles in the air, on land, at sea and under water.*
 
 </div>
 
