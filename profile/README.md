@@ -7,21 +7,19 @@
 
 *Unified Command & Control of Heterogeneous Unmanned Vehicles: one control station for vehicles in the air, on land, at sea and under water.*
 
-![Status: research prototype](https://img.shields.io/static/v1?label=status&message=research%20prototype&style=for-the-badge) ![Go 1.27](https://img.shields.io/static/v1?label=Go&message=1.27&color=00ADD8&style=for-the-badge) ![NATS](https://img.shields.io/static/v1?label=transport&message=NATS&color=27AAE1&style=for-the-badge) ![Protocol Buffers](https://img.shields.io/static/v1?label=messages&message=Protocol%20Buffers&style=for-the-badge)
-
 </div>
 
 ## What it is
 
-Unmanned vehicles of different kinds usually come with their own control station and their own protocol. A team that operates more than one kind works with several tools at once.
+Unmanned vehicles of different kinds usually come with their own control station. A team that operates more than one kind works with several tools at once.
 
-UC2X is one station for all of them. Each vehicle protocol plugs in through an adapter, and the operator sees and commands every vehicle in the same way, whatever its domain or manufacturer.
+UC2X is one station for all of them. The operator sees and commands every vehicle in the same way, whatever its domain or manufacturer, and a new kind of vehicle plugs in without changing the rest of the station.
 
 ## How it works
 
 ```mermaid
 flowchart TB
-    subgraph operators["<b>Where operators work</b>"]
+    subgraph operators["<b>Operators</b>"]
         direction LR
         monitor("<b>Monitor</b><br>Position, power<br>and health")
         command("<b>Command</b><br>Actions and<br>missions")
@@ -29,21 +27,15 @@ flowchart TB
         monitor ~~~ command ~~~ manual
     end
 
-    subgraph core["<b>UC2X Core</b>"]
+    subgraph station["<b>UC2X</b>"]
         direction LR
-        registry("<b>Registry</b><br>Every vehicle<br>and its actions")
-        liveness("<b>Liveness</b><br>Which vehicles<br>are online")
-        telemetry("<b>Telemetry</b><br>One format for<br>every vehicle")
-        commands("<b>Commands</b><br>Checked, sent<br>and tracked")
-        registry ~~~ liveness ~~~ telemetry ~~~ commands
+        view("<b>One view</b><br>Every vehicle<br>on one screen")
+        way("<b>One way</b><br>Same actions<br>for any vehicle")
+        plug("<b>Plug-in</b><br>New vehicle<br>types plug in")
+        view ~~~ way ~~~ plug
     end
 
-    subgraph adapters["<b>Adapters</b>"]
-        direction LR
-        adapter("<b>Per protocol</b><br>Maps it to<br>the contract")
-    end
-
-    subgraph vehicles["<b>What it controls</b>"]
+    subgraph vehicles["<b>Vehicles</b>"]
         direction LR
         air("<b>Aerial</b><br>Multirotors and<br>fixed wing")
         ground("<b>Ground</b><br>Rovers and<br>tracked robots")
@@ -52,30 +44,15 @@ flowchart TB
         air ~~~ ground ~~~ surface ~~~ underwater
     end
 
-    operators <-->|NATS, Protocol Buffers| core
-    core <-->|NATS, the same messages| adapters
-    adapters <-->|Radio links, serial ports, the network| vehicles
+    operators <--> station
+    station <--> vehicles
 
     classDef card fill:transparent,stroke:#8c959f,stroke-width:1px
-    class monitor,command,manual,registry,liveness,telemetry,commands,adapter,air,ground,surface,underwater card
+    class monitor,command,manual,view,way,plug,air,ground,surface,underwater card
     style operators fill:transparent,stroke:#8c959f,stroke-width:1px,rx:14,ry:14
-    style core fill:transparent,stroke:#64748b,stroke-width:3px,rx:14,ry:14
-    style adapters fill:#64748b26,stroke:#64748b26,rx:14,ry:14
+    style station fill:transparent,stroke:#34d399,stroke-width:3px,rx:14,ry:14
     style vehicles fill:transparent,stroke:#8c959f,stroke-width:1px,rx:14,ry:14
 ```
-
-- The **core** knows which vehicles exist and carries every message between operators and vehicles.
-- An **adapter** translates one vehicle protocol into the message contract. Supporting a new kind of vehicle means writing an adapter, not changing the core.
-- The **message contract** describes every vehicle with the same messages: what it is, where it is and what it can do.
-
-## Components
-
-| Component | What it is | State |
-| --- | --- | --- |
-| `core` | The service at the centre, written in Go with an embedded NATS server | Starts and answers a status request |
-| `protocol` | The message contract, in Protocol Buffers | Design approved, schema not written yet |
-| Adapters | One per vehicle protocol | Planned |
-| Operator clients | The interfaces that operators use | Planned |
 
 ## Status
 
