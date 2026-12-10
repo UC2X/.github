@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo/lockup-dark.svg">
-  <img src="assets/logo/lockup-light.svg" alt="MDUCS" height="64">
+  <img src="assets/logo/lockup-light.svg" alt="MDUCS, Multi-Domain Unified Control System" height="128">
 </picture>
 
-*Multi Domain Unified Control System: one control station for unmanned vehicles in the air, on land, at sea and under water.*
+*Multi-Domain Unified Control System: one control station for unmanned vehicles in the air, on land, at sea and under water.*
 
 ![Status: research prototype](https://img.shields.io/static/v1?label=status&message=research%20prototype&style=for-the-badge) ![Go 1.27](https://img.shields.io/static/v1?label=Go&message=1.27&color=00ADD8&style=for-the-badge) ![NATS](https://img.shields.io/static/v1?label=transport&message=NATS&color=27AAE1&style=for-the-badge) ![Protocol Buffers](https://img.shields.io/static/v1?label=messages&message=Protocol%20Buffers&style=for-the-badge)
 
